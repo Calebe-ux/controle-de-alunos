@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Evento Escolar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 22px;
+      padding: 30px 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      color: white;
+    }
+
+    .topo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .topo h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .topo p {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    .grupo {
+      margin-bottom: 18px;
+    }
+
+    .grupo label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+
+    .grupo input {
+      width: 100%;
+      padding: 14px 15px;
+      border: none;
+      outline: none;
+      border-radius: 14px;
+      font-size: 16px;
+      background: rgba(255,255,255,0.92);
+      color: #0f172a;
+    }
+
+    .grupo input:focus {
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.35);
+    }
+
+    .botoes {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-verificar {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+    }
+
+    .btn-verificar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(37,99,235,0.35);
+    }
+
+    .btn-limpar {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-limpar:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .info {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .box-info {
+      background: rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .box-info h3 {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .box-info p {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.10);
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rodape {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px;
+      }
+
+      .topo h1 {
+        font-size: 24px;
+      }
+
+      .info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="topo">
+      <h1>🎟️ Evento Escolar</h1>
+      <p>Controle moderno de ingressos e convidados</p>
+    </div>
+
+    <div class="grupo">
+      <label for="alunos">👨‍🎓 Quantidade de alunos</label>
+      <input type="number" id="alunos" placeholder="Digite a quantidade de alunos">
+    </div>
+
+    <div class="grupo">
+      <label for="monitores">🧑‍🏫 Quantidade de monitores</label>
+      <input type="number" id="monitores" placeholder="Digite a quantidade de monitores">
+    </div>
+
+    <div class="grupo">
+      <label for="convidados">👥 Quantidade de convidados</label>
+      <input type="number" id="convidados" placeholder="Digite a quantidade de convidados">
+    </div>
+
+    <div class="botoes">
+      <button class="btn-verificar" onclick="verificarEvento()">✅ Verificar</button>
+      <button class="btn-limpar" onclick="limparCampos()">🧹 Limpar</button>
+    </div>
+
+    <div class="info">
+      <div class="box-info">
+        <h3>Total de pessoas</h3>
+        <p id="totalPessoas">0</p>
+      </div>
+
+      <div class="box-info">
+        <h3>Limite de convidados</h3>
+        <p>20</p>
+      </div>
+    </div>
+
+    <div class="resultado" id="resultado">
+      Preencha os campos e clique em verificar.
+    </div>
+
+    <div class="rodape">
+      Projeto escolar desenvolvido em HTML, CSS e JavaScript
+    </div>
+  </div>
+
+  <script>
+    function verificarEvento() {
+      let alunos = Number(document.getElementById("alunos").value) || 0;
+      let monitores = Number(document.getElementById("monitores").value) || 0;
+      let convidados = Number(document.getElementById("convidados").value) || 0;
+
+      let total = alunos + monitores + convidados;
+
+      document.getElementById("totalPessoas").innerText = total;
+
+      let resultado = document.getElementById("resultado");
+
+      if (convidados > 20) {
+        resultado.innerHTML = "⚠️ A quantidade de convidados ultrapassa o limite permitido de 20.";
+        resultado.style.background = "rgba(245, 158, 11, 0.20)";
+      } else if (total > 100) {
+        resultado.innerHTML = "🚫 O total de pessoas ultrapassa os 100 ingressos disponíveis.";
+        resultado.style.background = "rgba(239, 68, 68, 0.20)";
+      } else {
+        resultado.innerHTML = "🎉 Evento autorizado! Tudo está dentro das regras.";
+        resultado.style.background = "rgba(34, 197, 94, 0.20)";
+      }
+    }
+
+    function limparCampos() {
+      document.getElementById("alunos").value = "";
+      document.getElementById("monitores").value = "";
+      document.getElementById("convidados").value = "";
+      document.getElementById("totalPessoas").innerText = "0";
+      document.getElementById("resultado").innerHTML = "Preencha os campos e clique em verificar.";
+      document.getElementById("resultado").style.background = "rgba(255,255,255,0.10)";
+    }
+  </script>
+
+</body>
+</html>
